@@ -140,6 +140,15 @@ add_action( 'gathercontent_init', function( $general ) {
 ### `apply_filters( "gc_get_{$post_column}", $value, $this );`
 --
 ### `apply_filters( 'gc_field_type_names', $types );`
+
+This filter allows you to get the field type nice name from gather content.  Expects an array and defaults to all types: text, rich text, plain text, multiple choice, checkboxes, attachment.
+
+```php
+//Only allow plain text fields from gather content
+add_filter( 'gc_field_type_names', function ( $general ) { 
+     return array( 'text_plain' => __( 'Plain Text', 'gathercontent-import' ),  );
+} ); 
+```
 --
 ### `apply_filters( "gc_template_args_for_{$this->template}", $this->args, $this );`
 --
