@@ -73,7 +73,7 @@ The below is a somewhat contrived example to remove the GatherContent metabox an
 // Executes when the GatherContent plugin is first initiated.
 add_action( 'gathercontent_init', function( $general ) {
 	if ( $general->single_ui ) {
-		add_action( 'admin_enqueue_scripts', array( $general->single_ui, 'ui' ) );
+		remove_action( 'admin_enqueue_scripts', array( $general->single_ui, 'ui' ) );
 	}
 } );
 
