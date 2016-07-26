@@ -72,6 +72,8 @@ The below is a somewhat contrived example to remove the GatherContent metabox an
 
 // Executes when the GatherContent plugin is first initiated.
 add_action( 'gathercontent_init', function( $general ) {
+	// Need to check if the single_ui object is instantated.
+	// It won't be if the GatherContent connection settings have not been filled out.
 	if ( $general->single_ui ) {
 		remove_action( 'admin_enqueue_scripts', array( $general->single_ui, 'ui' ) );
 	}
