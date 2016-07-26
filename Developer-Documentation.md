@@ -25,10 +25,10 @@ The `$mapping` variable is the actual post object, represented by a `Mapping_Pos
 
 // Executes a specific function every time a WooCommerce product with a specific Gather Content template is pushed.
 add_action( 'gc_push_items', function( $mapping ) {
-     $template = $mapping->get_template();
-     if ( 'product' === $mapping->post->post_type && 'special_product_template' === $template  ) {
-           execute_special_function();
-     }
+	$template = $mapping->get_template();
+	if ( 'product' === $mapping->post->post_type && 'special_product_template' === $template  ) {
+		execute_special_function();
+	}
 } );
 
 ```
@@ -40,6 +40,21 @@ add_action( 'gc_push_items', function( $mapping ) {
 ### `do_action( "wp_async_$this->action", $mapping_post );`
 ### `do_action( 'gc_sync_items_result', $result, $this );`
 ### `do_action( 'gathercontent_loaded' );`
+
+This action fires when plugin is first loaded, and before it is initiated. You can use this to load functionality that is GatherContent specific.
+
+#### Example
+
+```php
+
+// Executes when the GatherContent plugin is first loaded.
+add_action( 'gathercontent_loaded', function() {
+	// Include gathercontent modifications.
+	require_once 'gathercontent-modifications.php';
+} );
+
+```
+
 ### `do_action( 'gathercontent_init', $general );`
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
