@@ -156,13 +156,15 @@ add_filter( 'gc_field_type_names', function ( $general ) {
 --
 ### `apply_filters( 'gathercontent_settings_view_capability', 'publish_pages' );`
 
-This filter allows you to change the capability that a user must have in order to view the GatherContent settings page
+This filter allows you to change the capability that a user must have in order to view the GatherContent settings page. The default is `'publish_pages'`.
 
 #### Example
 
 ```php
 
-// Only store admins can view settings pages, instead of anyone able to publish_page
+// Change so that only users with the 'manage_options' capability
+// can view the GatherContent settings pages, instead of any users
+// with the 'publish_pages' capability, the default.
 add_filter( 'gathercontent_settings_view_capability', function( $general ) {
     return 'manage_options';
 } );
