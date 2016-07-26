@@ -1,0 +1,67 @@
+Welcome to our Developer Documentation!
+
+As of our 3.0 release, there are nearly 50 actions and filters that developers may use to extend our plugin to suit their specific needs.  If you find that the existing filters are insufficient for your use case, feel free to create an issue proposing a new filter or action and we're more than happy to consider it.
+ m in WordPress, you're in for a treat! If you're coming from a non-WordPress programming background - consider actions and filters (known collectively as hooks) to be a type of observer paradigm, an event bus, or a simplified pub-sub system.
+
+Actions and filters are nearly identical, outside of a fairly small, but important, distinction. Actions expect to be hooked into with a function (or a method) that does **not** return a value.  It may execute a function, spawn a process, or echo a string or HTML - but it should not return a value. Filters, on the other hand, expect a value to be returned.  Not understanding these differences can cause loads of frustration for programmers that are new to WordPress. 
+
+For more information on this API in WordPress, [visit the documentation](https://codex.wordpress.org/Plugin_API#Hooks.2C_Actions_and_Filters).
+
+Note: Examples below will use anonymous functions.  If you plan on releasing a plugin that intends on functioning with PHP 5.2, or if it's important to you that other developers can unhook your functions - don't use anonymous functions.
+
+# Actions
+
+## do_action( "gc_{$this->direction}_items", $mapping );
+
+This action fires upon syncing items with GatherContent.  
+
+The dynamic `$this->direction` can be either `push` or `pull`, resulting in a hook name of `gc_pull_items` or `gc_push_items`.
+
+The `$mapping` variable is the actual post object, represented by a `Mapping_Post` object, which is a wrapper for the WP_Post object, decorated with additional data surrounding the mapping of this object.
+
+### Example
+
+```php
+
+// Executes a specific function every time a WooCommerce product with a specific Gather Content template is pushed.
+add_action( 'gc_push_items', function( $mapping ) {
+     $template = $mapping->get_template();
+     if ( 'product' === $mapping->post->post_type && 'special_product_template' === $template  ) {
+           execute_special_function();
+     }
+} );
+
+```
+
+## do_action( 'gc_pull_items', $this->mapping );
+## do_action( "wp_async_{$this->action}_{$this->post_type}", $post->ID, $post );
+## do_action( 'gc_mapping_pre_post_update', $post_data );
+## do_action( 'gc_mapping_pre_post_create', $post_data );
+## do_action( "wp_async_$this->action", $mapping_post );
+## do_action( 'gc_sync_items_result', $result, $this );
+## do_action( 'gathercontent_loaded' );
+## do_action( 'gathercontent_init', $general );
+## do_action( 'gathercontent_field_type_underscore_template', $this );
+## do_action( 'gathercontent_field_type_option_underscore_template', $this );
+
+# Filters
+
+## apply_filters( 'gc_prepare_js_update_data_for_posts', $post_updates );
+## apply_filters( 'gathercontent_localized_data', $args );
+## apply_filters( 'gc_admin_notices', $notices );
+## apply_filters( 'gathercontent_importer_custom_field_keys', $meta_keys );
+## apply_filters( 'gathercontent_importer_custom_field_keys_blacklist', $keys );
+## apply_filters( 'gc_media_location_options', $options );
+## apply_filters( 'gathercontent_register_field_types_handlers', $this->core_types );
+## apply_filters( 'wpseo_save_metaboxes', array() );
+## apply_filters( "gathercontent_importer_section_{$id}", $section, $this );
+## apply_filters( "gathercontent_importer_field_{$this->id}_{$id}", $field, $this );
+## apply_filters( "{$this->option_name}_default_options", $this->options );
+## apply_filters( 'gc_get_element_value', $val, $this->element, $this->item );
+## apply_filters( "gc_can_append_{$field}", $can_append, $this->element, $this->item );
+## apply_filters( 'gc_only_update_if_newer', true );
+## apply_filters( 'gc_media_objects', $attachments, $post_data );
+## apply_filters( 'gc_update_wp_post_data', $post_data, $this );
+## apply_filters( 'gc_new_wp_post_data', $post_data, $this );
+## apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );
+## apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );
