@@ -146,4 +146,18 @@ add_action( 'gathercontent_init', function( $general ) {
 ### `apply_filters( "gc_prepare_js_data_for_$type", $args, $type, $item );`
 --
 ### `apply_filters( 'gathercontent_settings_view_capability', 'publish_pages' );`
+
+This filter allows you to change the capability that a user must have in order to view the GatherContent settings page
+
+#### Example
+
+```php
+
+// Instead of just publish_pages i want only store admins to view the settings page.
+add_filter( 'gathercontent_settings_view_capability', function( $general ) {
+    return ('manage_options');
+} );
+
+```
+
 --
