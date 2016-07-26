@@ -1,6 +1,6 @@
 Welcome to our Developer Documentation!
 
-As of our 3.0 release, there are nearly 50 actions and filters that developers may use to extend our plugin to suit their specific needs.  If you find that the existing filters are insufficient for your use case, feel free to create an issue proposing a new filter or action and we're more than happy to consider it.
+As of our 3.0 release, there are dozens of actions and filters that developers may use to extend our plugin to suit their specific needs.  If you find that the existing filters are insufficient for your use case, feel free to create an issue proposing a new filter or action and we're more than happy to consider it.
 If you've never used the Hooks (actions and filters) API in WordPress, you're in for a treat!  If you're coming from a non-WordPress programming background - consider actions and filters (known collectively as hooks) to be a type of observer paradigm, an event bus, or a simplified pub-sub system.
 
 Actions and filters are nearly identical, outside of a fairly small, but important, distinction. Actions expect to be hooked into with a function (or a method) that does **not** return a value.  It may execute a function, spawn a process, or echo a string or HTML - but it should not return a value. Filters, on the other hand, expect a value to be returned.  Not understanding these differences can cause loads of frustration for programmers that are new to WordPress. 
@@ -127,27 +127,21 @@ add_action( 'gathercontent_init', function( $general ) {
 --
 ### `apply_filters( 'gc_content_image', $img, $media, $attach_id, $post_data );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gc_content_gallery_shortcode', $shortcode, $gallery_ids, $post_data );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gc_media_replacements', $replacements, $attachments, $post_data );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gc_replace_attachment_data_on_update', false, $attachment );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gc_update_gc_config_data', $config, $this );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( "gc_get_{$post_column}", $value, $this );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gc_field_type_names', $types );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( "gc_template_args_for_{$this->template}", $this->args, $this );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( "gc_prepare_js_data_for_$type", $args, $type, $item );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+### `apply_filters( 'gathercontent_settings_view_capability', 'publish_pages' );`
 --
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
---
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
---
-### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
-
