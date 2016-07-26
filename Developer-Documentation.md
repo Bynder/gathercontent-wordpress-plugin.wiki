@@ -155,7 +155,7 @@ This filter allows you to change the capability that a user must have in order t
 
 // Instead of just publish_pages i want only store admins to view the settings page.
 add_filter( 'gathercontent_settings_view_capability', function( $general ) {
-    return ('manage_options');
+    return 'manage_options';
 } );
 
 ```
