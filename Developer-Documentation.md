@@ -153,7 +153,7 @@ This filter allows you to change the capability that a user must have in order t
 
 ```php
 
-// Instead of just publish_pages i want only store admins to view the settings page.
+// Instead of publish_pages capability i want only store admins to view the settings page.
 add_filter( 'gathercontent_settings_view_capability', function( $general ) {
     return 'manage_options';
 } );
