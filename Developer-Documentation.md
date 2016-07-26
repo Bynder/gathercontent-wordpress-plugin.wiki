@@ -1,7 +1,7 @@
 Welcome to our Developer Documentation!
 
 As of our 3.0 release, there are nearly 50 actions and filters that developers may use to extend our plugin to suit their specific needs.  If you find that the existing filters are insufficient for your use case, feel free to create an issue proposing a new filter or action and we're more than happy to consider it.
- m in WordPress, you're in for a treat! If you're coming from a non-WordPress programming background - consider actions and filters (known collectively as hooks) to be a type of observer paradigm, an event bus, or a simplified pub-sub system.
+If you've never used the Hooks (actions and filters) API in WordPress, you're in for a treat!  If you're coming from a non-WordPress programming background - consider actions and filters (known collectively as hooks) to be a type of observer paradigm, an event bus, or a simplified pub-sub system.
 
 Actions and filters are nearly identical, outside of a fairly small, but important, distinction. Actions expect to be hooked into with a function (or a method) that does **not** return a value.  It may execute a function, spawn a process, or echo a string or HTML - but it should not return a value. Filters, on the other hand, expect a value to be returned.  Not understanding these differences can cause loads of frustration for programmers that are new to WordPress. 
 
