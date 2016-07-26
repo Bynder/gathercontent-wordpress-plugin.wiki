@@ -56,6 +56,24 @@ add_action( 'gathercontent_loaded', function() {
 ```
 
 ### `do_action( 'gathercontent_init', $general );`
+
+This action fires when the plugin is fully initiated, and only occurs in the admin. It is passed the GatherContent General object, which is a wrapper for all the GatherContent objects.
+
+The below is a somewhat contrived example to remove the GatherContent metabox and functionality from the post-edit screen.
+
+#### Example
+
+```php
+
+// Executes when the GatherContent plugin is first initiated.
+add_action( 'gathercontent_init', function( $general ) {
+	if ( $general->single_ui ) {
+		add_action( 'admin_enqueue_scripts', array( $general->single_ui, 'ui' ) );
+	}
+} );
+
+```
+
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
 
