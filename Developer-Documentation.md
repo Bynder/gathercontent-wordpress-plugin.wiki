@@ -122,4 +122,32 @@ add_action( 'gathercontent_init', function( $general ) {
 ### `apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );`
 --
 ### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_media_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_content_image', $img, $media, $attach_id, $post_data );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+--
+### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
 
