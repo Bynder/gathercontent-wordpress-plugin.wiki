@@ -9,8 +9,7 @@ For more information on this API in WordPress, [visit the documentation](https:/
 
 Note: Examples below will use anonymous functions.  If you plan on releasing a plugin that intends on functioning with PHP 5.2, or if it's important to you that other developers can unhook your functions - don't use anonymous functions.
 
-# Actions
-
+## Actions
 ### `do_action( "gc_{$this->direction}_items", $mapping );`
 
 This action fires upon syncing items with GatherContent.  
@@ -32,13 +31,19 @@ add_action( 'gc_push_items', function( $mapping ) {
 } );
 
 ```
-
+--
 ### `do_action( 'gc_pull_items', $this->mapping );`
+--
 ### `do_action( "wp_async_{$this->action}_{$this->post_type}", $post->ID, $post );`
+--
 ### `do_action( 'gc_mapping_pre_post_update', $post_data );`
+--
 ### `do_action( 'gc_mapping_pre_post_create', $post_data );`
+--
 ### `do_action( "wp_async_$this->action", $mapping_post );`
+--
 ### `do_action( 'gc_sync_items_result', $result, $this );`
+--
 ### `do_action( 'gathercontent_loaded' );`
 
 This action fires when plugin is first loaded, and before it is initiated. You can use this to load functionality that is GatherContent specific.
@@ -54,7 +59,7 @@ add_action( 'gathercontent_loaded', function() {
 } );
 
 ```
-
+--
 ### `do_action( 'gathercontent_init', $general );`
 
 This action fires when the plugin is fully initiated, and only occurs in the admin. It is passed the GatherContent General object, which is a wrapper for all the GatherContent objects.
@@ -73,28 +78,48 @@ add_action( 'gathercontent_init', function( $general ) {
 } );
 
 ```
-
+--
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
+--
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
 
-# Filters
-
+## Filters
+--
 ### `apply_filters( 'gc_prepare_js_update_data_for_posts', $post_updates );`
+--
 ### `apply_filters( 'gathercontent_localized_data', $args );`
+--
 ### `apply_filters( 'gc_admin_notices', $notices );`
+--
 ### `apply_filters( 'gathercontent_importer_custom_field_keys', $meta_keys );`
+--
 ### `apply_filters( 'gathercontent_importer_custom_field_keys_blacklist', $keys );`
+--
 ### `apply_filters( 'gc_media_location_options', $options );`
+--
 ### `apply_filters( 'gathercontent_register_field_types_handlers', $this->core_types );`
+--
 ### `apply_filters( 'wpseo_save_metaboxes', array() );`
+--
 ### `apply_filters( "gathercontent_importer_section_{$id}", $section, $this );`
+--
 ### `apply_filters( "gathercontent_importer_field_{$this->id}_{$id}", $field, $this );`
+--
 ### `apply_filters( "{$this->option_name}_default_options", $this->options );`
+--
 ### `apply_filters( 'gc_get_element_value', $val, $this->element, $this->item );`
+--
 ### `apply_filters( "gc_can_append_{$field}", $can_append, $this->element, $this->item );`
+--
 ### `apply_filters( 'gc_only_update_if_newer', true );`
+--
 ### `apply_filters( 'gc_media_objects', $attachments, $post_data );`
+--
 ### `apply_filters( 'gc_update_wp_post_data', $post_data, $this );`
+--
 ### `apply_filters( 'gc_new_wp_post_data', $post_data, $this );`
+--
 ### `apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );`
+--
 ### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+
