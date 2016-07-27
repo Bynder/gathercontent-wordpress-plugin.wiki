@@ -7,7 +7,7 @@ Actions and filters are nearly identical, outside of a fairly small, but importa
 
 For more information on this API in WordPress, [visit the documentation](https://codex.wordpress.org/Plugin_API#Hooks.2C_Actions_and_Filters).
 
-Note: Examples below will use anonymous functions.  If you plan on releasing a plugin that intends on functioning with PHP 5.2, or if it's important to you that other developers can unhook your functions - don't use anonymous functions.
+Note: Examples below will use anonymous functions for brevity. You should likely provide named callbacks so that your callbacks can be unhooked/rehooked by other developers if needed.
 
 ## Actions
 ### `do_action( "gc_{$this->direction}_items", $mapping );`
