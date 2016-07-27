@@ -32,8 +32,6 @@ add_action( 'gc_push_items', function( $mapping ) {
 
 ```
 --
-### `do_action( 'gc_pull_items', $this->mapping );`
---
 ### `do_action( "wp_async_{$this->action}_{$this->post_type}", $post->ID, $post );`
 --
 ### `do_action( 'gc_mapping_pre_post_update', $post_data );`
