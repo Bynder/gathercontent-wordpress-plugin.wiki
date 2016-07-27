@@ -126,6 +126,18 @@ It is preferable that you instead use the `gathercontent_register_field_types_ha
 ### `apply_filters( 'gathercontent_importer_custom_field_keys_blacklist', $keys );`
 --
 ### `apply_filters( 'gc_media_location_options', $options );`
+
+Register additional media locations for the Media locations dropdown. Default options are "Featured Image", "Excerpt Image(s)", "Gallery", and "Attachment(s)". You will be responsible for hooking in during the pull process to process the media according to the location, possibly using the `gc_media_replacements` filter.
+
+#### Example
+
+```php
+add_filter( 'gc_media_location_options', function( $options ) {
+	$options['gccustom'] = 'GatherContent Image Field';
+	
+	return $options;
+} );
+```
 --
 ### `apply_filters( 'gathercontent_register_field_types_handlers', $this->core_types );`
 
