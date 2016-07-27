@@ -138,6 +138,16 @@ add_action( 'gathercontent_init', function( $general ) {
 ### `apply_filters( 'gc_update_gc_config_data', $config, $this );`
 --
 ### `apply_filters( "gc_get_{$post_column}", $value, $this );`
+
+This filter allows you to modify the WordPress post data before it is pushed to GatherContent. The dynamic portion, `$post_column`, represents the column in the post table being transferred to GatherContent. The first parameter, `$value`, is the value of that post data column, and the second parameter, `$this`, is the Push object. Be sure to rename it in your filter, as using `$this` will throw errors. In the example below, it's named `$gc_push`.
+
+```php
+// Fix mentiones of GatherContent which are not title-cased before pusing to GatherContent.
+add_filter( 'gc_get_post_content', function( $value, $gc_push ) {
+	$value = str_replace( 'gathercontent', 'GatherContent', $value );
+	return $value;
+}, 10, 2 );
+```
 --
 ### `apply_filters( 'gc_field_type_names', $types );`
 
