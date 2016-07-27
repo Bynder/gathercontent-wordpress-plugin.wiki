@@ -108,6 +108,8 @@ Each field type internally hooks in here to add additional underscore templating
 --
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
 
+This action is fired inside the <select> element for WP data types. It can be used to add additional options to the underscore template.
+
 ## Filters
 --
 ### `apply_filters( 'gc_prepare_js_update_data_for_posts', $post_updates );`
