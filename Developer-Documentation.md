@@ -146,8 +146,8 @@ This filter allows you to modify the GatherContent field-types nice names.
 ```php
 add_filter( 'gc_field_type_names', function ( $names ) { 
 
-	$names['text_rich']  = 'Text - Rich';
-	$names['text_plain'] = 'Text - Plain';
+	$names['text_rich']  = 'Text - Rich'; // Default is 'Rich Text'.
+	$names['text_plain'] = 'Text - Plain'; // Default is 'Plain Text'.
 
 	return $names;
 } ); 
