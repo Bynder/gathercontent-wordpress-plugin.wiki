@@ -49,7 +49,7 @@ An hook that fires before a template-mapping post is created.
 --
 ### `do_action( 'wp_async_gc_pull_items', $mapping_post );`
 
-An asynchronous hook that complements the `'gc_pull_items'` hook.
+An asynchronous hook that compliments the `'gc_pull_items'` hook.
 
 --
 ### `do_action( 'wp_async_gc_push_items', $mapping_post );`
@@ -90,7 +90,7 @@ The below is a somewhat contrived example to remove the GatherContent metabox an
 
 // Executes when the GatherContent plugin is first initiated.
 add_action( 'gathercontent_init', function( $general ) {
-	// Need to check if the single_ui object is instantated.
+	// Need to check if the single_ui object is instantiated.
 	// It won't be if the GatherContent connection settings have not been filled out.
 	if ( $general->single_ui ) {
 		remove_action( 'admin_enqueue_scripts', array( $general->single_ui, 'ui' ) );
@@ -100,6 +100,11 @@ add_action( 'gathercontent_init', function( $general ) {
 ```
 --
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
+
+This action is fired on the field type underscores template.
+
+Each field type internally hooks in here to add additional underscore templating. 
+
 --
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
 
@@ -160,7 +165,7 @@ add_action( 'gathercontent_init', function( $general ) {
 This filter allows you to modify the WordPress post data before it is pushed to GatherContent. The dynamic portion, `$post_column`, represents the column in the post table being transferred to GatherContent. The first parameter, `$value`, is the value of that post data column, and the second parameter, `$this`, is the Push object. Be sure to rename it in your filter, as using `$this` will throw errors. In the example below, it's named `$gc_push`.
 
 ```php
-// Fix mentiones of GatherContent which are not title-cased before pusing to GatherContent.
+// Fix mentions of GatherContent which are not title-cased before pushing to GatherContent.
 add_filter( 'gc_get_post_content', function( $value, $gc_push ) {
 	$value = str_replace( 'gathercontent', 'GatherContent', $value );
 	return $value;
