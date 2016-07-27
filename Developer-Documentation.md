@@ -141,16 +141,36 @@ add_action( 'gathercontent_init', function( $general ) {
 --
 ### `apply_filters( 'gc_field_type_names', $types );`
 
-This filter allows you to get the field type nice name from gather content.  Expects an array and defaults to all types: text, rich text, plain text, multiple choice, checkboxes, attachment.
+This filter allows you to modify the GatherContent field-types nice names.
 
 ```php
-//Only allow plain text fields from gather content
-add_filter( 'gc_field_type_names', function ( $general ) { 
-     return array( 'text_plain' => __( 'Plain Text', 'gathercontent-import' ),  );
+add_filter( 'gc_field_type_names', function ( $names ) { 
+
+	$names['text_rich']  = 'Text - Rich';
+	$names['text_plain'] = 'Text - Plain';
+
+	return $names;
 } ); 
 ```
 --
 ### `apply_filters( "gc_template_args_for_{$this->template}", $this->args, $this );`
+
+The GatherContent plugin uses template views to handle outputting markup. Using this filter, you can modify the arguments sent to those templates. `$this` refers to the View object.
+
+```php
+add_filter( 'gc_template_args_for_tmpl-gc-mapping-defaults-tab', function ( $args ) { 
+
+	// Get all non-public post-types and add them to the list of available mapping post types.
+	$post_types = get_post_types( array( 'public' => false ), 'objects' );
+
+	foreach ( $post_types as $type ) {
+		$args['post_type_options'][ $type->name ] = $type->labels->singular_name;
+	}
+
+	return $args;
+} ); 
+```
+
 --
 ### `apply_filters( "gc_prepare_js_data_for_$type", $args, $type, $item );`
 
