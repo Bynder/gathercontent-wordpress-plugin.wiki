@@ -121,11 +121,11 @@ It is preferable that you instead use the `gathercontent_register_field_types_ha
 --
 ### `apply_filters( 'gc_admin_notices', $notices );`
 
-Register additional notices on the GatherContent admin pages. Filter the array and add your own array. Your notice array should contain at least 2 of the 3 fields:
+Register additional notices on the GatherContent admin pages. Filter the array and add your own array. Your notice array needs to contain at least the first 2 of the following fields:
 
-* 'id'      = The ID of your notice box.
-* 'message' = The message.
-* 'type'    = Optional. Default is 'error'. Can be 'error', 'updated', 'info', 'notice-info', or 'notice-warning'.
+* `'id'` - The ID of your notice box.
+* `'message'` - The message.
+* `'type'` - Optional. Default is 'error'. Can be 'error', 'updated', 'info', 'notice-info', or 'notice-warning'.
 
 These are registerd and then passed to WordPress' native `add_settings_error()` function.
 
