@@ -118,6 +118,9 @@ It is preferable that you instead use the `gathercontent_register_field_types_ha
 ### `apply_filters( 'gc_prepare_js_update_data_for_posts', $post_updates );`
 --
 ### `apply_filters( 'gathercontent_localized_data', $args );`
+
+This filter allows passing of additional data to Javascript before `wp_localize_script()` is called. This filter is used internally. If adding your own javascript, you would likely instead use [`wp_enqueue_script()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script/) and [`wp_localize_script()`](https://codex.wordpress.org/Function_Reference/wp_localize_script).
+
 --
 ### `apply_filters( 'gc_admin_notices', $notices );`
 
