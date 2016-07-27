@@ -117,7 +117,7 @@ It is preferable that you instead use the `gathercontent_register_field_types_ha
 
 ### `apply_filters( 'gc_prepare_js_update_data_for_posts', $post_updates );`
 
-Similar to `"gc_prepare_js_data_for_$type"`, but on some occoasions is called when the Javascript models are asynchronously updated. The value is an array, and it will contain the following properties:
+Similar to `"gc_prepare_js_data_for_$type"`, but on some occoasions is called when the Javascript models are asynchronously updated. The `$post_updates` value is an array of arrays, where each array will contain the following properties:
 
 * `'id'` - The WordPress post ID.
 * `'status'` - The GatherContent status object, if applicable.
