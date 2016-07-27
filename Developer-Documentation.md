@@ -202,17 +202,17 @@ add_filter( 'gc_template_args_for_tmpl-gc-mapping-defaults-tab', function ( $arg
 --
 ### `apply_filters( "gc_prepare_js_data_for_$type", $args, $type, $item );`
 
-Filters the data being sent to the Javascript Backbone collection for each WordPress post and GatherContent item. You would likely only use this filter if you wanted to send additional post or item-related data to Javascript.
+Filters the data being sent to the JavaScript Backbone collection for each WordPress post and GatherContent item. You would likely only use this filter if you wanted to send additional post or item-related data to JavaScript.
 
 The dynamic `$type` can be either `post` or `item`, resulting in a hook name of `gc_prepare_js_data_for_post` or `gc_prepare_js_data_for_item`. The `$type` variable is also provided as the 2nd parameter to the filter.
 
-The `$args` variable is the array of data for that post or item, prepared for Javascript.
+The `$args` variable is the array of data for that post or item, prepared for JavaScript.
 The `$item` variable will be the GatherContent item or `null`. It will only be `null` if using the `gc_prepare_js_data_for_post` filter, and that particular post does not have an associated GatherContent item.
 
 ```php
 add_filter( 'gc_prepare_js_data_for_post', function( $args, $type, $item ) {
 
-	// Send the post date to Javascript.
+	// Send the post date to JavaScript.
 	$args['post_date'] = get_the_time( 'm/d/Y', $args['post_id'] );
 	
 	return $args;
