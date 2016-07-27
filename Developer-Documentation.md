@@ -156,8 +156,34 @@ add_filter( 'gc_admin_notices', function( $notices ) {
 ```
 --
 ### `apply_filters( 'gathercontent_importer_custom_field_keys', $meta_keys );`
+
+By default, the values for the "Custom Fields" dropdown are populated by a list of all the unique meta keys in the `postmeta` database table. You can add your values with this filter, even if they haven't yet been added to the database.
+
+#### Example
+
+```php
+add_filter( 'gathercontent_importer_custom_field_keys', function( $meta_keys ) {
+	$meta_keys[] = '_gccuston_first_name';
+	$meta_keys[] = '_gccuston_last_name';
+
+	return $meta_keys;
+} );
+```
 --
 ### `apply_filters( 'gathercontent_importer_custom_field_keys_blacklist', $keys );`
+
+There are several meta keys which GatherContent does not want the user to be able to map custom fields to, mostly meta keys which are used internally by the GatherContent plugin. If you wish to blacklist additional meta keys, you can do so with this filter. Keep in mind you need to add to the array and the array key needs to be the meta_key, and the array value can be anything.
+
+
+#### Example
+
+```php
+add_filter( 'gathercontent_importer_custom_field_keys_blacklist', function( $meta_keys_blacklist ) {
+	$meta_keys_blacklist['_gccuston_dont_show'] = 1;
+
+	return $meta_keys_blacklist;
+} );
+```
 --
 ### `apply_filters( 'gc_media_location_options', $options );`
 
