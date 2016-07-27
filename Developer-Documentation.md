@@ -99,16 +99,19 @@ add_action( 'gathercontent_init', function( $general ) {
 
 ```
 --
+### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
+
+This action is fired inside the mapping data types `<select>` element. It can be used to add additional options to the underscore template. It is used internally to register the options for each available field type in GatherContent, "Post Data", "Media", "Custom Fields", "Taxonomy/Terms", and "SEO" (if you have WordPress SEO installed). It is preferable that you instead use the `gathercontent_register_field_types_handlers` filter and follow the example listed for that filter.
+
+--
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
 
-This action is fired on the field type underscores template.
+Similar to `gathercontent_field_type_option_underscore_template`, but this action is fired after the mapping data types `<select>` element, so that additional field type `<select>` dropdowns can be output, which would be dynamically shown based on the mapping data types selected option.
 
 Each field type internally hooks in here to add additional underscore templating. 
 
---
-### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
+It is preferable that you instead use the `gathercontent_register_field_types_handlers` filter and follow the example listed for that filter.
 
-This action is fired inside the <select> element for WP data types. It can be used to add additional options to the underscore template.
 
 ## Filters
 --
@@ -125,6 +128,70 @@ This action is fired inside the <select> element for WP data types. It can be us
 ### `apply_filters( 'gc_media_location_options', $options );`
 --
 ### `apply_filters( 'gathercontent_register_field_types_handlers', $this->core_types );`
+
+Register additional field-type handlers. Must pass back an object that uses the `GatherContent\Importer\Admin\Mapping\Field_Types\Type` interface and the `GatherContent\Importer\Admin\Mapping\Field_Types\Base` class should be extended.
+
+Below is an example which registers a custom meta handler (similar to how the WPSEO handler works). You would likely put in a separate file, something like `my-custom-gc-handler.php`.
+
+There are 4 important elements:
+
+* The `$type_id` property. This defines where the data gets stored, and gets split on `--`, so in our case, we want to store to post-meta.
+* The `$option_label` property. Just as it sounds, it defines the `<option>` label for the `'gathercontent_field_type_option_underscore_template'` filter. If you need to use WordPress' translation functions (`__()`), you would need to define this in the `__construct()` method.
+* The `$supported_types`. This defines which type of GatherContent fields are allowed to be mapped to this field type. The option will not show for fields which are not of these types.
+* The `underscore_template()` method, which is required, and defines the underscore template for the secondary `<select>` element, which shows when your `$type_id`/`$option_label` is selected from the first `<select>` dropdown. In the example, we're using several methods we've inherited from the `GatherContent\Importer\Admin\Mapping\Field_Types\Base` class.
+
+#### Example
+
+```php
+<?php
+use GatherContent\Importer\Admin\Mapping\Field_Types\Base;
+use GatherContent\Importer\Admin\Mapping\Field_Types\Type;
+
+class My_Custom_GatherContent_Type_Handler extends Base implements Type {
+
+	/**
+	 * This will be of the `wp-type-meta` type, but have an additonal id of `gccustom`.
+	 *
+	 * @var string
+	 */
+	protected $type_id = 'wp-type-meta--gccustom';
+
+	/**
+	 * This will be of the `wp-type-meta` type, but have an additonal id of `gccustom`.
+	 *
+	 * @var string
+	 */
+	protected $option_label = 'GatherContent Custom Fields';
+
+	/**
+	 * Array of supported GatherContent template field types.
+	 *
+	 * @var array
+	 */
+	protected $supported_types = array(
+		'text',
+		'text_rich',
+		'text_plain',
+	);
+
+	public function underscore_template( $view ) {
+		$options = array(
+			'_gccuston_first_name' => 'First Name',
+			'_gccuston_last_name' => 'Last Name',
+		);
+
+		?>
+		<# if ( '<?php $this->e_type_id(); ?>' === data.field_type ) { #>
+			<select class="wp-type-value-select <?php $this->e_type_id(); ?>" name="<?php $view->output( 'option_base' ); ?>[mapping][{{ data.name }}][value]">
+				<?php $this->underscore_options( $options ); ?>
+				<?php $this->underscore_empty_option( __( 'Do Not Import', 'gathercontent-import' ) ); ?>
+			</select>
+		<# } #>
+		<?php
+	}
+
+}
+```
 --
 ### `apply_filters( 'wpseo_save_metaboxes', array() );`
 --
@@ -166,6 +233,8 @@ This action is fired inside the <select> element for WP data types. It can be us
 
 This filter allows you to modify the WordPress post data before it is pushed to GatherContent. The dynamic portion, `$post_column`, represents the column in the post table being transferred to GatherContent. The first parameter, `$value`, is the value of that post data column, and the second parameter, `$this`, is the Push object. Be sure to rename it in your filter, as using `$this` will throw errors. In the example below, it's named `$gc_push`.
 
+#### Example
+
 ```php
 // Fix mentions of GatherContent which are not title-cased before pushing to GatherContent.
 add_filter( 'gc_get_post_content', function( $value, $gc_push ) {
@@ -177,6 +246,8 @@ add_filter( 'gc_get_post_content', function( $value, $gc_push ) {
 ### `apply_filters( 'gc_field_type_names', $types );`
 
 This filter allows you to modify the GatherContent field-types nice names.
+
+#### Example
 
 ```php
 add_filter( 'gc_field_type_names', function ( $names ) { 
@@ -191,6 +262,8 @@ add_filter( 'gc_field_type_names', function ( $names ) {
 ### `apply_filters( "gc_template_args_for_{$this->template}", $this->args, $this );`
 
 The GatherContent plugin uses template views to handle outputting markup. Using this filter, you can modify the arguments sent to those templates. `$this` refers to the View object.
+
+#### Example
 
 ```php
 add_filter( 'gc_template_args_for_tmpl-gc-mapping-defaults-tab', function ( $args ) { 
@@ -215,6 +288,9 @@ The dynamic `$type` can be either `post` or `item`, resulting in a hook name of 
 
 The `$args` variable is the array of data for that post or item, prepared for JavaScript.
 The `$item` variable will be the GatherContent item or `null`. It will only be `null` if using the `gc_prepare_js_data_for_post` filter, and that particular post does not have an associated GatherContent item.
+
+
+#### Example
 
 ```php
 add_filter( 'gc_prepare_js_data_for_post', function( $args, $type, $item ) {
@@ -242,5 +318,4 @@ add_filter( 'gathercontent_settings_view_capability', function( $general ) {
 } );
 
 ```
-
 --
