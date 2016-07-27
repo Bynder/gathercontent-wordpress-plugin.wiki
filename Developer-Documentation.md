@@ -187,7 +187,7 @@ add_filter( 'gathercontent_importer_custom_field_keys_blacklist', function( $met
 --
 ### `apply_filters( 'gc_media_location_options', $options );`
 
-Register additional media locations for the Media locations dropdown. Default options are "Featured Image", "Excerpt Image(s)", "Gallery", and "Attachment(s)". You will be responsible for hooking in during the pull process to process the media according to the location, possibly using the `gc_media_replacements` filter.
+Register additional media locations for the Media locations dropdown. Default options are "Featured Image", "Excerpt Image(s)", "Gallery", and "Attachment(s)". You will be responsible for hooking in during the pull process to process the media according to the location, possibly using the `gc_media_replacements` filter, and the like.
 
 #### Example
 
