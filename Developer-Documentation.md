@@ -35,26 +35,32 @@ add_action( 'gc_push_items', function( $mapping ) {
 ### `do_action( 'wp_async_save_post_gc_templates', $post_id, $post );`
 
 A hook similar to 'save_post', but fires asynchronously whenever the template-mapping posts are saved.
+
 --
 ### `do_action( 'gc_mapping_pre_post_update', $post_data );`
 
 An hook that fires before a template-mapping post is updated.
+
 --
 ### `do_action( 'gc_mapping_pre_post_create', $post_data );`
 
 An hook that fires before a template-mapping post is created.
+
 --
 ### `do_action( 'wp_async_gc_pull_items', $mapping_post );`
 
 An asynchronous hook that complements the `'gc_pull_items'` hook.
+
 --
 ### `do_action( 'wp_async_gc_push_items', $mapping_post );`
 
 An asynchronous hook that complements the `'gc_push_items'` hook.
+
 --
 ### `do_action( 'gc_sync_items_result', $result, $this );`
 
 Hook that fires after a sync has performed (either a push or a pull). The first parameter, `$result` is the result of the sync process, and will be either the post ID (for a pull), the GatherContent item (for a push), or a `WP_Error` object if a failure occurs. The second parameter, `$this` represents the Push or Pull object.
+
 --
 ### `do_action( 'gathercontent_loaded' );`
 
