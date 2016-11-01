@@ -1,6 +1,6 @@
 The GatherContent WordPress plugin has a somewhat hidden developer debug feature intended for deeper debugging of issues with the plugin. If you are not familiar with PHP and debugging in PHP and Javascript, this mode is not recommended for you (rather, you should hit us up in the [support forums](https://wordpress.org/support/plugin/gathercontent-import)).
 
-## The Debug Mode can be enabled two ways.
+## The Debug Mode can be enabled two ways:
 
 ### wp-config.php constant
 
