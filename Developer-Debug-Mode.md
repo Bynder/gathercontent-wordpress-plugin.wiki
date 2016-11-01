@@ -2,11 +2,11 @@ The GatherContent WordPress plugin has a somewhat hidden developer debug feature
 
 ## The Debug Mode can be enabled two ways:
 
-### wp-config.php constant
+### 1) wp-config.php constant
 
 The first method is to simply add `define( 'GATHERCONTENT_DEBUG_MODE', true );` to your WordPress `wp-config.php` file. By doing so, the debug mode will always be on. We recommend you only do so when needing to debug or on a staging/test/development server.
 
-### Special URL query string
+### 2) Special URL query string
 The second method is through a query string and is meant for remote debugging when you do not have access to the ftp access to the server.
 
 Once enabled via this second method, debug mode will be enabled for 24hrs and then be disabled again automatically. This is for a few reasons. The debug mode adds additional options to the GatherContent settings page (`<SITE_URL>/wp-admin/admin.php?page=gathercontent-import`), which should not be generally available. The plugin also logs data to a log file (in `wp-content/gathercontent-debug.log`), and disabling after 24hrs will keep this log file from growing too large.
