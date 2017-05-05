@@ -291,10 +291,6 @@ add_filter( 'gathercontent_register_field_types_handlers', function( $types ) {
 ```
 ---
 
-### `apply_filters( 'wpseo_save_metaboxes', array() );`
-
----
-
 ### `apply_filters( "gathercontent_importer_section_{$id}", $section, $this );`
 
 ---
