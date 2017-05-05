@@ -317,6 +317,8 @@ add_filter( 'gc_new_wp_post_data', 'my_prefix_maybe_update_post_meta', 10, 2 );
 --
 ### `apply_filters( 'gc_new_wp_post_data', $post_data, $this );`
 
+See documenation for [`'gc_update_wp_post_data'`](https://github.com/gathercontent/wordpress-plugin/wiki/Developer-Documentation#apply_filters-gc_update_wp_post_data-post_data-this-);
+
 --
 ### `apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );`
 
