@@ -32,36 +32,43 @@ add_action( 'gc_push_items', function( $mapping ) {
 
 ```
 --
+
 ### `do_action( 'wp_async_save_post_gc_templates', $post_id, $post );`
 
 A hook similar to 'save_post', but fires asynchronously whenever the template-mapping posts are saved.
 
 --
+
 ### `do_action( 'gc_mapping_pre_post_update', $post_data );`
 
 An hook that fires before a template-mapping post is updated.
 
 --
+
 ### `do_action( 'gc_mapping_pre_post_create', $post_data );`
 
 An hook that fires before a template-mapping post is created.
 
 --
+
 ### `do_action( 'wp_async_gc_pull_items', $mapping_post );`
 
 An asynchronous hook that compliments the `'gc_pull_items'` hook.
 
 --
+
 ### `do_action( 'wp_async_gc_push_items', $mapping_post );`
 
 An asynchronous hook that complements the `'gc_push_items'` hook.
 
 --
+
 ### `do_action( 'gc_sync_items_result', $result, $this );`
 
 Hook that fires after a sync has performed (either a push or a pull). The first parameter, `$result` is the result of the sync process, and will be either the post ID (for a pull), the GatherContent item (for a push), or a `WP_Error` object if a failure occurs. The second parameter, `$this` represents the Push or Pull object.
 
 --
+
 ### `do_action( 'gathercontent_loaded' );`
 
 This action fires when plugin is first loaded, and before it is initiated. You can use this to load functionality that is GatherContent specific.
@@ -78,6 +85,7 @@ add_action( 'gathercontent_loaded', function() {
 
 ```
 --
+
 ### `do_action( 'gathercontent_init', $general );`
 
 This action fires when the plugin is fully initiated, and only occurs in the admin. It is passed the GatherContent General object, which is a wrapper for all the GatherContent objects.
@@ -99,11 +107,13 @@ add_action( 'gathercontent_init', function( $general ) {
 
 ```
 --
+
 ### `do_action( 'gathercontent_field_type_option_underscore_template', $this );`
 
 This action is fired inside the mapping data types `<select>` element. It can be used to add additional options to the underscore template. It is used internally to register the options for each available field type in GatherContent, "Post Data", "Media", "Custom Fields", "Taxonomy/Terms", and "SEO" (if you have WordPress SEO installed). It is preferable that you instead use the `gathercontent_register_field_types_handlers` filter and follow the example listed for that filter.
 
 --
+
 ### `do_action( 'gathercontent_field_type_underscore_template', $this );`
 
 Similar to `gathercontent_field_type_option_underscore_template`, but this action is fired after the mapping data types `<select>` element, so that additional field type `<select>` dropdowns can be output, which would be dynamically shown based on the mapping data types selected option.
@@ -126,11 +136,13 @@ Similar to `"gc_prepare_js_data_for_$type"`, but on some occoasions is called wh
 * `'current'` - Whether the WordPress post is current with the GatherContent item.
 
 --
+
 ### `apply_filters( 'gathercontent_localized_data', $args );`
 
 This filter allows passing of additional data to Javascript before `wp_localize_script()` is called. This filter is used internally. If adding your own javascript, you would likely instead use [`wp_enqueue_script()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script/) and [`wp_localize_script()`](https://codex.wordpress.org/Function_Reference/wp_localize_script).
 
 --
+
 ### `apply_filters( 'gc_admin_notices', $notices );`
 
 Register additional notices on the GatherContent admin pages. Filter the array and add your own array. Your notice array needs to contain at least the first 2 of the following fields:
@@ -155,6 +167,7 @@ add_filter( 'gc_admin_notices', function( $notices ) {
 } );
 ```
 --
+
 ### `apply_filters( 'gathercontent_importer_custom_field_keys', $meta_keys );`
 
 By default, the values for the "Custom Fields" dropdown are populated by a list of all the unique meta keys in the `postmeta` database table. You can add your values with this filter, even if they haven't yet been added to the database.
@@ -170,6 +183,7 @@ add_filter( 'gathercontent_importer_custom_field_keys', function( $meta_keys ) {
 } );
 ```
 --
+
 ### `apply_filters( 'gathercontent_importer_custom_field_keys_blacklist', $keys );`
 
 There are several meta keys which GatherContent does not want the user to be able to map custom fields to, mostly meta keys which are used internally by the GatherContent plugin. If you wish to blacklist additional meta keys, you can do so with this filter. Keep in mind you need to add to the array and the array key needs to be the meta_key, and the array value can be anything.
@@ -185,6 +199,7 @@ add_filter( 'gathercontent_importer_custom_field_keys_blacklist', function( $met
 } );
 ```
 --
+
 ### `apply_filters( 'gc_media_location_options', $options );`
 
 Register additional media locations for the Media locations dropdown. Default options are "Featured Image", "Excerpt Image(s)", "Gallery", and "Attachment(s)". You will be responsible for hooking in during the pull process to process the media according to the location, possibly using the `gc_media_replacements` filter, and the like.
@@ -199,6 +214,7 @@ add_filter( 'gc_media_location_options', function( $options ) {
 } );
 ```
 --
+
 ### `apply_filters( 'gathercontent_register_field_types_handlers', $this->core_types );`
 
 Register additional field-type handlers. Must pass back an object that uses the `GatherContent\Importer\Admin\Mapping\Field_Types\Type` interface and the `GatherContent\Importer\Admin\Mapping\Field_Types\Base` class should be extended.
@@ -274,30 +290,39 @@ add_filter( 'gathercontent_register_field_types_handlers', function( $types ) {
 } );
 ```
 --
+
 ### `apply_filters( 'wpseo_save_metaboxes', array() );`
 
 --
+
 ### `apply_filters( "gathercontent_importer_section_{$id}", $section, $this );`
 
 --
+
 ### `apply_filters( "gathercontent_importer_field_{$this->id}_{$id}", $field, $this );`
 
 --
+
 ### `apply_filters( "{$this->option_name}_default_options", $this->options );`
 
 --
+
 ### `apply_filters( 'gc_get_element_value', $val, $this->element, $this->item );`
 
 --
+
 ### `apply_filters( "gc_can_append_{$field}", $can_append, $this->element, $this->item );`
 
 --
+
 ### `apply_filters( 'gc_only_update_if_newer', true );`
 
 --
+
 ### `apply_filters( 'gc_media_objects', $attachments, $post_data );`
 
 --
+
 ### `apply_filters( 'gc_update_wp_post_data', $post_data, $this );`
 
 Allows updating/modifying the array of post data when a GatherContent pull takes place. This hooks only runs when mapped WordPress item already exists and is being updated. To update the post data instead/also when the post is created for the first time, you'll also need to hook into `'gc_new_wp_post_data'`;
@@ -315,35 +340,45 @@ add_filter( 'gc_new_wp_post_data', 'my_prefix_maybe_update_post_meta', 10, 2 );
 ```
 
 --
+
 ### `apply_filters( 'gc_new_wp_post_data', $post_data, $this );`
 
 See documenation for [`'gc_update_wp_post_data'`](https://github.com/gathercontent/wordpress-plugin/wiki/Developer-Documentation#apply_filters-gc_update_wp_post_data-post_data-this-);
 
 --
+
 ### `apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );`
 
 --
+
 ### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
 
 --
+
 ### `apply_filters( 'gc_sanitize_media_field', $this->element->value, $this->element, $this->item );`
 
 --
+
 ### `apply_filters( 'gc_content_image', $img, $media, $attach_id, $post_data );`
 
 --
+
 ### `apply_filters( 'gc_content_gallery_shortcode', $shortcode, $gallery_ids, $post_data );`
 
 --
+
 ### `apply_filters( 'gc_media_replacements', $replacements, $attachments, $post_data );`
 
 --
+
 ### `apply_filters( 'gc_replace_attachment_data_on_update', false, $attachment );`
 
 --
+
 ### `apply_filters( 'gc_update_gc_config_data', $config, $this );`
 
 --
+
 ### `apply_filters( "gc_get_{$post_column}", $value, $this );`
 
 This filter allows you to modify the WordPress post data before it is pushed to GatherContent. The dynamic portion, `$post_column`, represents the column in the post table being transferred to GatherContent. The first parameter, `$value`, is the value of that post data column, and the second parameter, `$this`, is the Push object. Be sure to rename it in your filter, as using `$this` will throw errors. In the example below, it's named `$gc_push`.
@@ -358,6 +393,7 @@ add_filter( 'gc_get_post_content', function( $value, $gc_push ) {
 }, 10, 2 );
 ```
 --
+
 ### `apply_filters( 'gc_field_type_names', $types );`
 
 This filter allows you to modify the GatherContent field-types nice names.
@@ -374,6 +410,7 @@ add_filter( 'gc_field_type_names', function ( $names ) {
 } ); 
 ```
 --
+
 ### `apply_filters( "gc_template_args_for_{$this->template}", $this->args, $this );`
 
 The GatherContent plugin uses template views to handle outputting markup. Using this filter, you can modify the arguments sent to those templates. `$this` refers to the View object.
@@ -395,6 +432,7 @@ add_filter( 'gc_template_args_for_tmpl-gc-mapping-defaults-tab', function ( $arg
 ```
 
 --
+
 ### `apply_filters( "gc_prepare_js_data_for_$type", $args, $type, $item );`
 
 Filters the data being sent to the JavaScript Backbone collection for each WordPress post and GatherContent item. You would likely only use this filter if you wanted to send additional post or item-related data to JavaScript.
@@ -417,6 +455,7 @@ add_filter( 'gc_prepare_js_data_for_post', function( $args, $type, $item ) {
 } );
 ```
 --
+
 ### `apply_filters( 'gathercontent_settings_view_capability', 'publish_pages' );`
 
 This filter allows you to change the capability that a user must have in order to view the GatherContent settings page. The default is `'publish_pages'`.
