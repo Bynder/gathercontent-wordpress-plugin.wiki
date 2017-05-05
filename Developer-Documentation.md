@@ -218,6 +218,7 @@ There are 4 important elements:
 <?php
 use GatherContent\Importer\Admin\Mapping\Field_Types\Base;
 use GatherContent\Importer\Admin\Mapping\Field_Types\Type;
+use GatherContent\Importer\Views\View;
 
 class My_Custom_GatherContent_Type_Handler extends Base implements Type {
 
@@ -229,11 +230,11 @@ class My_Custom_GatherContent_Type_Handler extends Base implements Type {
 	protected $type_id = 'wp-type-meta--gccustom';
 
 	/**
-	 * This will be of the `wp-type-meta` type, but have an additonal id of `gccustom`.
-	 *
-	 * @var string
+	 * Creates an instance of this class.
 	 */
-	protected $option_label = 'GatherContent Custom Fields';
+	public function __construct() {
+		$this->option_label = 'GatherContent Custom Fields';
+	}
 
 	/**
 	 * Array of supported GatherContent template field types.
@@ -246,8 +247,10 @@ class My_Custom_GatherContent_Type_Handler extends Base implements Type {
 		'text_plain',
 	);
 
-	public function underscore_template( $view ) {
+	public function underscore_template( View $view ) {
 		$options = array(
+			// key is the meta key where the mapped data will be saved.
+			// Value is the option label value.
 			'_gccuston_first_name' => 'First Name',
 			'_gccuston_last_name' => 'Last Name',
 		);
@@ -263,43 +266,81 @@ class My_Custom_GatherContent_Type_Handler extends Base implements Type {
 	}
 
 }
+
+add_filter( 'gathercontent_register_field_types_handlers', function( $types ) {
+	$types[] = new My_Custom_GatherContent_Type_Handler;
+
+	return $types;
+} );
 ```
 --
 ### `apply_filters( 'wpseo_save_metaboxes', array() );`
+
 --
 ### `apply_filters( "gathercontent_importer_section_{$id}", $section, $this );`
+
 --
 ### `apply_filters( "gathercontent_importer_field_{$this->id}_{$id}", $field, $this );`
+
 --
 ### `apply_filters( "{$this->option_name}_default_options", $this->options );`
+
 --
 ### `apply_filters( 'gc_get_element_value', $val, $this->element, $this->item );`
+
 --
 ### `apply_filters( "gc_can_append_{$field}", $can_append, $this->element, $this->item );`
+
 --
 ### `apply_filters( 'gc_only_update_if_newer', true );`
+
 --
 ### `apply_filters( 'gc_media_objects', $attachments, $post_data );`
+
 --
 ### `apply_filters( 'gc_update_wp_post_data', $post_data, $this );`
+
+Allows updating/modifying the array of post data when a GatherContent pull takes place. This hooks only runs when mapped WordPress item already exists and is being updated. To update the post data instead/also when the post is created for the first time, you'll also need to hook into `'gc_new_wp_post_data'`;
+
+```php
+function my_prefix_maybe_update_post_meta( $post_data, $pull ) {
+	if ( ! empty( $post_data['meta_input']['some_meta_key'] ) ) {
+		$post_data['meta_input']['some_meta_key_supporting_data'] = 'some value';
+	}
+
+	return $post_data;
+}
+add_filter( 'gc_update_wp_post_data', 'my_prefix_maybe_update_post_meta', 10, 2 );	
+add_filter( 'gc_new_wp_post_data', 'my_prefix_maybe_update_post_meta', 10, 2 );	
+```
+
 --
 ### `apply_filters( 'gc_new_wp_post_data', $post_data, $this );`
+
 --
 ### `apply_filters( 'gc_get_element_terms', $terms, $this->element, $this->item );`
+
 --
 ### `apply_filters( 'gc_sanitize_meta_field', $this->element->value, $this->element, $this->item );`
+
 --
 ### `apply_filters( 'gc_sanitize_media_field', $this->element->value, $this->element, $this->item );`
+
 --
 ### `apply_filters( 'gc_content_image', $img, $media, $attach_id, $post_data );`
+
 --
 ### `apply_filters( 'gc_content_gallery_shortcode', $shortcode, $gallery_ids, $post_data );`
+
 --
 ### `apply_filters( 'gc_media_replacements', $replacements, $attachments, $post_data );`
+
 --
 ### `apply_filters( 'gc_replace_attachment_data_on_update', false, $attachment );`
+
 --
 ### `apply_filters( 'gc_update_gc_config_data', $config, $this );`
+
 --
 ### `apply_filters( "gc_get_{$post_column}", $value, $this );`
 
